@@ -1,4 +1,4 @@
-import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import { useApp } from './AppContext.jsx';
 import Onboarding from './pages/Onboarding.jsx';
 import Home from './pages/Home.jsx';
@@ -32,6 +32,10 @@ export default function App() {
 
   return (
     <div className="shell">
+      <header className="appbar">
+        <Link className="wordmark" to="/">LunchFit</Link>
+        <span className="appbar-sub">오늘 뭐 먹지?</span>
+      </header>
       <main className="page">
         <Routes>
           <Route path="/onboarding" element={<Onboarding />} />
