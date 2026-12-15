@@ -3,7 +3,27 @@
 직장인의 위치·예산·취향·건강 목표·당일 컨디션을 반영해 회사 근처 점심 메뉴 TOP 3 를 추천하는 서비스.
 `런치핏 PRD.md` 의 MVP 범위를 구현했다.
 
-## 실행 방법
+## 두 가지 버전
+
+| 버전 | 위치 | 용도 |
+| --- | --- | --- |
+| **단일 파일 버전** | `index.html` | 배포·시연용. 서버 없이 브라우저만으로 동작. 데이터는 기기의 localStorage 에 저장 |
+| 풀스택 버전 | `server/` + `client/` | 개발용. API 서버 + React. 결제·로그인 등 서버가 필요한 기능을 붙일 때 사용 |
+
+두 버전은 같은 추천 엔진·데이터를 쓴다. `index.html` 의 엔진·데이터 부분은 `server/src/` 의 모듈을 그대로 옮긴 것이다.
+
+### 단일 파일 버전 배포 (GitHub Pages)
+
+1. 저장소 → **Settings → Pages**
+2. Source: **Deploy from a branch**, Branch: **main / (root)** → Save
+3. 1~2분 뒤 `https://dlehdk58.github.io/Fictech_PM_LunchFit_Project/` 에서 열림
+
+로컬에서 확인하려면 `index.html` 을 브라우저로 바로 열면 된다.
+Netlify·Vercel 에 올릴 때도 `index.html` 하나만 있으면 된다.
+
+> 결제를 붙일 때는 승인 단계를 서버에서 처리해야 하므로, 풀스택 버전에 붙이거나 Vercel·Netlify 의 서버리스 함수로 `/api/payments/confirm` 만 따로 만들어야 한다.
+
+## 풀스택 버전 실행 방법
 
 필요한 것: **Node.js 20 이상** (터미널에서 `node -v` 로 확인. 없으면 https://nodejs.org 에서 LTS 설치)
 
